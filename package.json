@@ -5,14 +5,14 @@
   "main": "index.js",
   "type": "module",
   "engines": {
-    "node": ">=16"
+    "node": ">=22"
   },
   "scripts": {
     "coverage": "vitest run --coverage",
     "format": "prettier --config node_modules/justintime50-styles/src/javascript/.prettierrc.yaml --write .",
     "format-check": "prettier --config node_modules/justintime50-styles/src/javascript/.prettierrc.yaml --check .",
-    "lint": "eslint -c node_modules/justintime50-styles/src/javascript/eslint.config.js .",
-    "fix": "eslint -c node_modules/justintime50-styles/src/javascript/eslint.config.js --fix .",
+    "lint": "eslint --config node_modules/justintime50-styles/src/javascript/eslint.config.js --ignore-pattern 'coverage' .",
+    "fix": "eslint --config node_modules/justintime50-styles/src/javascript/eslint.config.js --ignore-pattern 'coverage' --fix .",
     "test": "vitest run"
   },
   "repository": {
@@ -28,11 +28,12 @@
   "author": "Justintime50",
   "license": "MIT",
   "devDependencies": {
+    "@eslint/js": "^10.0.1",
     "@vitest/coverage-v8": "^5.1.2",
-    "eslint": "^9.32",
-    "eslint-plugin-json": "^4.0",
-    "justintime50-styles": "^0.10.0",
-    "prettier": "^3.6",
+    "eslint": "^10.17.0",
+    "globals": "^17.15.1",
+    "justintime50-styles": "0.13.2",
+    "prettier": "^3.10.3",
     "vitest": "^5.1.2"
   }
 }
