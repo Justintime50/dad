@@ -1,7 +1,7 @@
 import { readFileSync, writeFileSync } from 'fs';
 
 // A helper tool to minify a JSON file
-// Usage: INPUT_FILE=path/to/file.json OUTPUT_FILE=path/to/file.json node minifyJson.js
+// Usage: INPUT_FILE=path/to/file.json OUTPUT_FILE=path/to/file.json node utils/minifyJson.js
 
 function minifyJson() {
   const outputFilePath = process.env.OUTPUT_FILE || './outputMinifiedData.json';

@@ -148,6 +148,7 @@ Additional tooling is provided for convenience when adding new data sets that al
 
 ```bash
 INPUT_FILE=path/to/input.json OUTPUT_FILE=path/to/output.json node utils/minifyJson.js
+INPUT_FILE=path/to/input.json OUTPUT_FILE=path/to/output.json node utils/beautifyJson.js
 ```
 
 ## Contributing

@@ -3,7 +3,7 @@ import { promises } from 'fs';
 // A helper utility to build slim lists from a larger data set. Data source: https://batch.openaddresses.io/data
 // You may be required to wrap the JSON in an addresses wrapper on the dataSet you want to use. eg: {"addresses":[{ ... }
 // Additionally, you may be required to add commas after each JSON address object
-// Usage: DATA_SET="path/to/dataset.json" STATE="UT" COUNTRY="US" node util/create-slim-json.js
+// Usage: DATA_SET="path/to/dataset.json" STATE="UT" COUNTRY="US" node utils/createSlimJson.js
 
 export async function createSlimJson() {
   const numberOfAddresses = process.env.NUM_ADDRESSES || 100; // How many items should be pulled from the larger data set for this slim list
