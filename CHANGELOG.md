@@ -1,5 +1,14 @@
 # CHANGELOG
 
+## v4.0.0 (2026-12-29)
+
+- BREAKING: Drops support for Node 16, 18 and 20
+- Fixes createSlimJson generating blank streets and non-string fields from incomplete address data
+- Fixes createSlimJson discarding the original error and stack trace
+- Tests against Node 26 in CI
+- Switches tests and coverage to Vitest
+- Bumps dev dependencies and removes unused ones
+
 ## v3.0.0 (2025-08-05)
 
 - Converts project to module, uses import/export syntax
