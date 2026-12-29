@@ -1,5 +1,4 @@
-/* eslint-env node, mocha */
-import { assert } from 'chai';
+import { assert, describe, expect, it } from 'vitest';
 import { existsSync, unlinkSync } from 'fs';
 import path from 'path';
 import { fileURLToPath } from 'url';
@@ -21,12 +20,7 @@ describe('Create Slim JSON Util', function () {
   });
 
   it('returns an error when DATA_SET is undefined', async function () {
-    // Hacky but works, could instead use https://github.com/domenic/chai-as-promised
-    try {
-      process.env.DATA_SET = undefined;
-      await createSlimJson();
-    } catch (error) {
-      assert.include(error.message, 'no such file or directory');
-    }
+    delete process.env.DATA_SET;
+    await expect(createSlimJson()).rejects.toThrow('DATA_SET env variable must be set.');
   });
 });

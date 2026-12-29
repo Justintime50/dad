@@ -1,5 +1,4 @@
-/* eslint-env node, mocha */
-import { assert, expect } from 'chai';
+import { assert, describe, it } from 'vitest';
 import { readdirSync, readFileSync, statSync } from 'fs';
 import { join } from 'path';
 
@@ -32,13 +31,10 @@ describe('Data Structure of Address Lists', function () {
 
       fileData.forEach(function (singleAddress) {
         it(`ensures the data structure of "${singleAddress.street1}" matches that of an address record`, function () {
-          expect(singleAddress).to.contain.all.keys('street1', 'street2', 'city', 'state', 'zip', 'country');
-          assert.typeOf(singleAddress.street1, 'string');
-          assert.typeOf(singleAddress.street2, 'string');
-          assert.typeOf(singleAddress.city, 'string');
-          assert.typeOf(singleAddress.state, 'string');
-          assert.typeOf(singleAddress.zip, 'string');
-          assert.typeOf(singleAddress.country, 'string');
+          for (const key of ['street1', 'street2', 'city', 'state', 'zip', 'country']) {
+            assert.property(singleAddress, key);
+            assert.typeOf(singleAddress[key], 'string');
+          }
         });
       });
     }
